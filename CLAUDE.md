@@ -241,6 +241,8 @@ gotchas that are not obvious from the code.
 
 | File | Covers |
 |---|---|
+| [CONTEXT.md](CONTEXT.md) | Glossary: brand, conference, key, sub-conference, family, page, section, component, EMS — the words to use in issues, plans and code |
+| [docs/how-we-work.md](docs/how-we-work.md) | Where requests come from, what a person decides and what an agent decides, team rules — read before planning a change |
 | [docs/payload-data.md](docs/payload-data.md) | How a Payload conference gets its data: key lookup, published vs drafts, the `payload` / `ems` objects, hidden rows, links, failure modes |
 | [docs/live-preview.md](docs/live-preview.md) | The Payload admin's live preview: the `preview` Netlify function, the `PREVIEW` flag, and the `editable()` / `editableDoc()` marks every section partial needs |
 | [docs/page-variables.md](docs/page-variables.md) | Variables in the `---` front matter block of a template, and the `subPath` / `cms` conference variables |
