@@ -16,23 +16,9 @@
 			</div>
 		</div>
 
-		<div class="event-review">
-			<div class="event-review__icon">
-				<img src="img/quote.svg" alt="" role="presentation" />
-			</div>
-			<div class="event-review__text">
-				— JSNation &amp; React Summit were two of the best organized events I have ever come across. The attention to detail, quality of curation and how memorable you made it for attendees and speakers was great. Thanks for a terrific show!
-			</div>
-			<div class="event-review__author">
-				<div class="event-review__author-img">
-					<img src="https://media.graphassets.com/kerX93INRb6SeH6lHqab" alt="Addy Osmani" />
-				</div>
-				<div class="event-review__author-content">
-					<div class="event-review__author-name">Addy Osmani</div>
-					<div class="event-review__author-company">Chrome DevTools Tech Lead, Google</div>
-				</div>
-			</div>
-		</div>
+		{% if payload.settings.feedback %}
+		{% include "partials/payload/blocks/_event-review.html" %}
+		{% endif %}
 
 		{% if payload.settings.hackathon %}
 		<div class="event__banners">

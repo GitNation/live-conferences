@@ -1,0 +1,21 @@
+{% set feedback = payload.settings.feedback %}
+
+<div class="event-review">
+	<div class="event-review__icon">
+		<img src="img/quote.svg" alt="" role="presentation" />
+	</div>
+	<div class="event-review__text">
+		{{ feedback.text | safe }}
+	</div>
+	<div class="event-review__author">
+		{% if feedback.author.avatar.url %}
+		<div class="event-review__author-img">
+			<img src="{{ feedback.author.avatar.url }}" alt="{{ feedback.author.name }}" />
+		</div>
+		{% endif %}
+		<div class="event-review__author-content">
+			<div class="event-review__author-name">{{ feedback.author.name }}</div>
+			<div class="event-review__author-company">{{ feedback.author.role }}</div>
+		</div>
+	</div>
+</div>
