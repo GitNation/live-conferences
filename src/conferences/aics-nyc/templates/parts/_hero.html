@@ -13,10 +13,11 @@
 				<div class="hero__descr">{{ heroData.description | safe }}</div>
 				{% endif %}
 
-				{% if heroData.settings.eventsDates %}
+				{% set eventsDates = heroData.settings.eventsDates.items or heroData.settings.eventsDates %}
+				{% if eventsDates %}
 				<div class="hero__dates h-dates">
 					<h3 class="h-dates__title">Other AICS Events:</h3>
-					{% for item in heroData.settings.eventsDates %}
+					{% for item in eventsDates %}
 					<div class="h-dates__item">
 						<div class="h-dates__location">
 							<div class="h-dates__flag">
