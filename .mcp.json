@@ -1,18 +1,9 @@
 {
   "mcpServers": {
-    "hygraph": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote@latest",
-        "https://mcp-eu-central-1.hygraph.com/ck0qr5av4094801d49206aeqn/master/mcp",
-        "--header",
-        "Authorization: Bearer ${HYGRAPH_MCP_TOKEN}"
-      ]
-    },
     "payload": {
       "type": "http",
-      "url": "http://localhost:3100/api/mcp"
+      "url": "https://live-conferences-cms-nine.vercel.app/api/mcp",
+      "headers": { "Authorization": "Bearer ${PAYLOAD_MCP_KEY}" }
     }
   }
 }
