@@ -189,6 +189,14 @@ scripts but are absent from `build-all-brands`, so CI never deploys them. `docon
 Ignore them when surveying the codebase: what a variable, partial, or pattern does *there* says nothing
 about the live site. Only touch them on explicit request.
 
+### Temporarily inactive (since 2026-12-08)
+
+`c3` · `tsc` · `vjsl` · `wgds` · `mlconf` · `gqconf` · `doconf` are not planned to run and are not
+migrated to Payload — they stay on Hygraph, nobody is moving them, and none of them is in
+`build-all-brands`. Treat them like the retired ones:
+leave them out of surveys and counts, and touch them only on explicit request. `radv` is **not** among
+them — it is still active.
+
 ## Environment Variables
 
 | Variable | Purpose |
