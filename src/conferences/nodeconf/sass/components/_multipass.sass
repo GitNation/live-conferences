@@ -192,15 +192,17 @@
 		justify-content: center
 		opacity: 0
 		z-index: 2
-		transition: all ease .2s
+		transition: opacity ease .15s
 
 		&:hover
 			text-decoration: underline
 
 		&:hover, &:focus-visible
 			opacity: 1
+			transition-delay: .08s
 			& ~ picture img
 				opacity: 0.2
+				transition-delay: 0s
 
 	&__item
 		position: relative
@@ -216,7 +218,7 @@
 			height: auto
 			margin: auto
 			opacity: 1
-			transition: all ease .2s
+			transition: opacity ease .15s .08s
 
 		.icon-plus
 			position: absolute
