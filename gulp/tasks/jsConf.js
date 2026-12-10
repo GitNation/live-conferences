@@ -3,7 +3,7 @@ const config = require('../config');
 
 gulp.task('jsConf', function() {
 	return gulp
-		.src(config.src.jsConf + '/*.js')
+		.src([config.src.jsConf + '/*.js', '!' + config.src.jsConf + '/main.js'])
 		.on('error', config.errorHandler)
 		.pipe(gulp.dest(config.dest.js));
 });

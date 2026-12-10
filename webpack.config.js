@@ -1,4 +1,5 @@
 const webpack = require('webpack');
+const fs = require('fs');
 const path = require('path');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const config = require('./gulp/config');
@@ -10,12 +11,14 @@ function createConfig(env) {
 	}
 
 	const isProduction = env === 'production';
+	const confMain = path.join(__dirname, config.src.jsConf, 'main.js');
 
 	return {
 		mode: isProduction ? 'production' : 'development',
 		context: path.join(__dirname, config.src.js),
 		entry: {
 			app: './app.js',
+			...(fs.existsSync(confMain) && { main: confMain }),
 		},
 		output: {
 			path: path.join(__dirname, config.dest.js),
@@ -31,6 +34,7 @@ function createConfig(env) {
 				'window.jQuery': 'jquery',
 			}),
 			new ESLintPlugin({
+				exclude: ['node_modules', 'conferences'],
 				fix: true,
 				cache: true,
 				overrideConfigFile: path.resolve(__dirname, '.eslintrc.js'),
