@@ -4,17 +4,18 @@
 		<div class="swiper js-slider-auto dates-slider" data-config='{{ datesSliderConfig | safe if datesSliderConfig }}'>
 			<div class="swiper-wrapper">
 				{% for item in datesData %}
-				{% set dateSettings = item.settings.settings if item.settings else {} %}
+				{% set dateSettings = item.settings.settings if item.settings.settings %}
+
 				<div class="swiper-slide dates-slider__item" style="{{ ('--date-color:' ~ dateSettings.color) if dateSettings.color }}">
 					<div class="dates-slider__date">
 						{{item.date | safe}}
 					</div>
 					<div class="dates-slider__pin"></div>
 					<div class="dates-slider__body">
-						{% set logos = dateSettings.logos | selectattr("image") if dateSettings.logos else [] %}
-						{% if logos.length %}
+
+						{% if dateSettings.logos.length %}
 						<div class="dates-slider__logos">
-							{% for logo in logos %}
+							{% for logo in dateSettings.logos %}
 							<a class="dates-slider__logo" href="{{logo.url}}" target="_blank">
 								<img src="{{logo.image.url}}" alt="{{item.title}}" {{ svgSize(logo.image) }} />
 							</a>
