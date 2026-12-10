@@ -112,3 +112,28 @@ $xxxs: 374
 
 @function vw($px-vw, $base-vw: 1400px)
 	@return ($px-vw * 100vw) / $base-vw
+
+=typewriter
+	display: block
+	width: max-content
+	white-space: nowrap
+	position: relative
+
+	&:after
+		content: '|'
+		display: inline-block
+		vertical-align: bottom
+		color: transparent
+		font-weight: 300
+		margin-left: 3px
+		animation: blinkTypewriter 1000ms infinite normal
+
+	@keyframes blinkTypewriter
+		0%
+			color: transparent
+		1%
+			color: inherit
+		50%
+			color: inherit
+		51%
+			color: transparent

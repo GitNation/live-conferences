@@ -72,41 +72,10 @@
 
 	<!-- END content -->
 
-	<script>
-		var videoVisble = false;
-		const heroVideoWrapper = document.querySelector('.js-hero-video');
-
-		function heroVideoplay(heroVideoWrapper) {
-			if (heroVideoWrapper) {
-				if (window.matchMedia('(max-width: 767px)').matches) {
-					if (heroVideoWrapper.querySelector('video')) {
-						heroVideoWrapper.querySelector('video').remove();
-					}
-
-					videoVisble = false;
-				} else {
-					if (!videoVisble) {
-						heroVideoWrapper.insertAdjacentHTML('afterbegin',
-							`<video preload="auto" muted autoplay loop>
-                    <source src="video/hero.mp4" type="video/mp4" />
-                  </video>`
-						);
-					}
-					videoVisble = true;
-				}
-			}
-		}
-
-		window.addEventListener('resize', function () {
-			heroVideoplay(heroVideoWrapper);
-		});
-		heroVideoplay(heroVideoWrapper);
-	</script>
-
 	<!-- BEGIN scripts -->
 	<script type="text/javascript" src="js/app.js"></script>
 	<script type="module" defer src="https://cdn.jsdelivr.net/npm/add-to-calendar-button@2"></script>
-	<script type="text/javascript" src="js/scripts.js"></script>
+	<script defer type="text/javascript" src="js/main.js"></script>
 	<!-- END scripts -->
 
 	{% if not PREVIEW %}
