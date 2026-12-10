@@ -1,1 +1,1 @@
-import '../../../components/typewriter';
+import '../../../components/main/typewriter';

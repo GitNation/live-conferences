@@ -1,5 +1,5 @@
 import Swiper from 'swiper';
-import { CLASSES } from './_classes';
+import { CLASSES } from '../utils/_classes';
 
 var pricesSwiper = new Swiper('.prices-swiper .swiper-container', {
 	slidesPerView: 'auto',

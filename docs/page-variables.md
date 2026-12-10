@@ -11,7 +11,7 @@ so `{{ pageKey }}` just works. Wiring: [gulp/tasks/nunjucks.js:117](../gulp/task
 | `pageKey` | CMS key — feeds `pages[pageKey].pageSections.*`. No CMS data → page silently skipped. Filename ≠ key sometimes, see [CLAUDE.md](../CLAUDE.md) | |
 | `fakeLinks` | Interactive parts require login: buttons open an auth dialog instead of following the link (`isAuth = not fakeLinks`) | |
 | `inPerson` | Offline page (not remote). Swaps data to `fullTicketInPerson`, `datesInPerson`, `emsScheduleOffline` | |
-| `timeZone` | Schedule pages only. **Pins the event's time** rather than showing the visitor's local one — without it, times are converted to the browser's timezone ([scheduleToLocalTime.js:18](../src/components/scheduleToLocalTime.js#L18)). Unset → schedule shows the `pieceOfTexts.schedule__tip` hint from the CMS | |
+| `timeZone` | Schedule pages only. **Pins the event's time** rather than showing the visitor's local one — without it, times are converted to the browser's timezone ([scheduleToLocalTime.js:18](../src/components/app/scheduleToLocalTime.js#L18)). Unset → schedule shows the `pieceOfTexts.schedule__tip` hint from the CMS | |
 | `confName` | Conference code, lets a **shared** partial branch on one specific conference | |
 | `attendance` | Filters the prices/tickets section (`extendeds.prices`) down to one `companyName` — used to show only remote or only in-person tickets. Read in [_prices.html:1](../src/partials/_prices.html#L1) | ⚠️ only set when a conference has a separate remote page (e.g. `aics-nyc`'s `main`/`remote`) — unset everywhere else, so the filter is a no-op |
 | `remoteSwitchLink` | Target of the Remote / In-person toggle | ⚠️ duplicates `pagesPieceOfTexts.remoteSwitch__remoteLink` — hardcode |
@@ -75,4 +75,4 @@ With `'payload'` Hygraph is not called at all ([nunjucks.js:27](../gulp/tasks/nu
 
 **Two timezone attributes, one is a no-op.** `data-time-zone` (hyphenated, on talk times)
 works. `data-timezone` (one word, on tab dates) is ignored —
-[formatedDate.js](../src/components/formatedDate.js) only reads `data-date`.
+[formatedDate.js](../src/components/app/formatedDate.js) only reads `data-date`.

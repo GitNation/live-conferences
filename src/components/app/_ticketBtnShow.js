@@ -1,4 +1,4 @@
-import { CLASSES } from './_classes';
+import { CLASSES } from '../utils/_classes';
 
 const updateButtonVisibility = () => {
 	const button = document.querySelector('.js-header-btn-sticky');

@@ -1,5 +1,5 @@
 /* eslint-disable jquery/no-data */
-import { CLASSES } from './_classes';
+import { CLASSES } from '../utils/_classes';
 
 export default class Video {
 	constructor(options) {

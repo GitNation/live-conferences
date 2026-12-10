@@ -1,7 +1,7 @@
 // Conference-specific code for jsn, bundled by webpack and loaded with `defer`,
 // so the DOM is ready by the time it runs.
 
-import '../../../components/typewriter';
+import '../../../components/main/typewriter';
 
 // ===== Hero background video ==================================================
 // The file comes from the CMS via data-video-src, with the bundled one as fallback.

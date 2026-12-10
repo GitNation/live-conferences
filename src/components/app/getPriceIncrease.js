@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
-import { getPriceIncrease } from './utils/http';
+import { getPriceIncrease } from '../utils/http';
 
 dayjs.extend(advancedFormat);
 

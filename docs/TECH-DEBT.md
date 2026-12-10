@@ -158,93 +158,30 @@ old `{% if pages[pageKey].pageSections.X %}` pattern, where the order is hardcod
 
 ## 3.5. Per-conference JS: `main.js` with imports
 
-**Where it stands.** `jsn` has a [js/main.js](../src/conferences/jsn/js/main.js) loaded from its
-layout, but it is a **plain script copied verbatim** — the two components in it (hero typewriter,
-hero background video) are written inline, not imported. That is deliberate for now, and the code
-in that file is meant to be lifted out and shared as soon as the bundling below exists.
+**How it works.** `src/conferences/$key/js/main.js`, when present, is a second webpack entry next to
+`app.js` ([webpack.config.js](../webpack.config.js)), so it can `import` shared components.
+[jsConf](../gulp/tasks/jsConf.js) and [copy](../gulp/tasks/copy.js) skip it, or the raw source would
+overwrite the bundle. ESLint (`fix: true`) excludes `src/conferences/`. Other files in `js/` are still
+copied as is — `vjsl/js/three-scene.js` is a prebuilt bundle and must not be named `main.js`.
 
-```html
-<!-- templates/layouts/_layout.html -->
-<script defer type="text/javascript" src="js/main.js"></script>
-```
+`src/components/` is split by bundle:
 
-**Where it should go.** Shared js components live in `src/components/`, the same place the shared
-`src/app.js` imports from. A conference should pull in the ones it needs through its own
-`js/main.js` — one `import` per component, the way `app.sass` does
-`@import ../../../partials/sass/_prices` — instead of every conference carrying its own copy of
-the same effect. Putting them in `app.js` is not the answer: that bundle ships to all 17
-conferences, and a hero typewriter belongs to the two that have one.
-
-```js
-// src/conferences/jsn/js/main.js — the target state
-import '../../../components/typewriter';
-```
-
-**What is missing.** `js/main.js` is only copied, never bundled, so an `import` in it reaches the
-browser as `Uncaught SyntaxError: Cannot use import statement outside a module`. Two things have
-to land together:
-
-- [ ] A per-conference webpack entry. `confEntry()` on the `payload-poc-clean` branch already does
-      it — it adds a second `main` entry when `src/conferences/$CONF_CODE/js/main.js` exists — and
-      it was simply never carried over to this branch. Take it from there rather than rewriting it.
-- [ ] A way to tell a source entry from a finished file. `vjsl/js/main.js` is a **prebuilt** 534 KB
-      three.js bundle loaded as is from [its layout](../src/conferences/vjsl/templates/layouts/_layout.html),
-      and `vjsl` is in `build-all-brands`. `confEntry()` keys on the filename alone, so it would run
-      webpack (and ESLint with `fix: true`) over that bundle. Either rename vjsl's file, or give the
-      source entry a name of its own.
-- [ ] Once both are in: move the typewriter and the hero video out of `jsn/js/main.js` into
-      `src/components/`, and leave `main.js` holding nothing but imports.
-
-Note that [jsConf](../gulp/tasks/jsConf.js) copies `js/*.js` into the build verbatim. While
-`main.js` is a plain file that is exactly right; the moment it becomes an entry it has to be
-excluded again, or the raw source overwrites the built bundle.
-
-### The two components, as they are inlined today
-
-- hero typewriter — no GSAP, runs on `requestAnimationFrame`. Turns itself off when the page has
-  no `[data-update-title]`. The markup comes from the CMS: the hero title holds
-  `<span data-update-title="JavaScript, TypeScript, WebDev, Full-stack">`.
-- hero background video — lazily inserts the video from `data-video-src` on `.js-hero-video`.
-
-### `heroVideo.js`
-
-Replaced the inline `<script>` from `_layout.html`. What changed against the old version:
-
-- `prefers-reduced-motion` is checked **before** insertion. Previously a CSS rule
-  ([_hero.sass](../src/conferences/jsn/sass/components/_hero.sass) `@media (prefers-reduced-motion)`)
-  hid the video but the file downloaded anyway — 3.4 MB wasted
-- `requestIdleCallback` instead of `window.load`: the latter waits for all 12 third-party
-  scripts (GTM ×4, Meta Pixel, Twitter, VWO, Convert, Gauges, Google Optimize), which delayed
-  the video by seconds. `timeout: 3000` is the safety net, with a `load` fallback for
-  Safari < 16.4
-- dropped the pointless `preload="auto"` (the element is created exactly when it is shown)
-
-The path is the same everywhere — `video/hero.mp4` — so it is hardcoded in the component.
+- `app/` — imported by `src/app.js`, ships to every conference
+- `main/` — imported by a conference's `js/main.js`, only where needed
+- `utils/` — helpers the components import
 
 **Left to do:**
 
-- [ ] Wire `heroVideo.js` into the other conferences with a hero background video: `c3` and
-      `rdb`. They have the same logic **plus** hiding the video on mobile (`max-width: 767px`)
-      and removing the element on `resize` — that behaviour has to survive the move (through a
-      `data-video-min-width` on the container, for instance)
+- [ ] One hero-video component. Three copies behave differently: `jsn` (`main.js`, honours
+      `prefers-reduced-motion`, `data-video-src`), `rdb` (`main.js`, removed under 767px and on
+      `resize`), `rsasia` (`main.js`, inserted on `load`)
 - [ ] `c3`'s video weighs **18 MB**, `jsnus` 17 MB, `nodeconf` 11 MB. Check whether those sizes
       are needed, and whether they load on mobile at all
-- [ ] With the hero video on there is **no** `background-image`: in
-      [_hero.html](../src/conferences/jsn/templates/parts/_hero.html) the background sits under
-      `{% if not heroData.customData.backgroundVideo %}`, even though `hero_video.jpg` is in
-      `preload` and downloads. The background is empty until the video starts — decide whether
-      to set a poster
-- [ ] `jsnus` — its own copy of `animations.js` with the old GSAP typewriter. Give it a
-      `js/main.js` with the import and remove the 2 GSAP tags from `_layout.html`
-      (deliberately deferred)
-- [ ] `c3` — the typewriter is woven into 239 lines of GSAP animations (`ScrollTrigger`,
-      `fadeUp`, `textEffect`) and behaves differently: it types once, no loop. It does not port
-      mechanically — the file has to be split into "shared typewriter" and "c3-specific
-      animations" first
-- [ ] The other `animations.js` copies (`aics`×4, `rs`, `rsasia`) hold no typewriter — those are
-      different animations. Check whether anything in them deserves moving to `src/components/`
-
----
+- [ ] With the hero video on there is **no** `background-image` in
+      [jsn _hero.html](../src/conferences/jsn/templates/parts/_hero.html) — the background is empty
+      until the video starts. Decide whether to set a poster
+- [ ] `c3` — its typewriter is woven into GSAP animations and types once, no loop; it does not port
+      to `main/typewriter.js` mechanically
 
 ## 3.6. Inline scripts in `src/partials/js/`
 
@@ -356,19 +293,7 @@ the site? content generation? something in the build pipeline?).
 
 ### GSAP
 
-Included in 5 conferences, with versions and plugin sets drifting apart:
-
-| Conference | Version / CDN | Plugins |
-|------------|---------------|---------|
-| `c3` | 3.12.2 cdnjs | `ScrollTrigger`, `TextPlugin` |
-| `jsn` | 3.12.2 cdnjs | `TextPlugin` |
-| `jsnus` | 3.12.2 cdnjs | `TextPlugin` |
-| `rs` | 3.13.0 jsdelivr | `ScrollTrigger`, `SplitText` |
-| `rsasia` | 3.13.0 jsdelivr | `ScrollTrigger`, `SplitText` |
-
-- [ ] Check in each whether `gsap` is called from JS at all — if not, drop the include
-- [ ] Where it is needed: settle on one version and one CDN
-- [ ] Load only the plugins actually used
+Only `c3` still includes it (3.12.2 cdnjs, `ScrollTrigger`, `TextPlugin`); `c3` is inactive.
 
 ### jQuery
 

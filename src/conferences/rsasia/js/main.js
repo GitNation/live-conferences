@@ -1,4 +1,4 @@
-import '../../../components/typewriter';
+import '../../../components/main/typewriter';
 
 (function () {
 	const heroVideoWrapper = document.querySelector('.js-hero-video');

@@ -1,4 +1,4 @@
-import { CLASSES } from './_classes';
+import { CLASSES } from '../utils/_classes';
 
 const popup = document.querySelector('.popup-container');
 const body = document.querySelector('body');

@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { getPriceIncrease } from './utils/http';
+import { getPriceIncrease } from '../utils/http';
 
 window.dayjs = dayjs;
 
