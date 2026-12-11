@@ -12,6 +12,16 @@
 			{% endif %}
 		</div>
 
+		{% if payload.settings.feedback %}
+		{% include "partials/payload/blocks/_event-review.html" %}
+		{% endif %}
+
+		{% if payload.settings.hackathon %}
+		<div class="event__banners">
+			{% include "partials/payload/blocks/_hackathon.html" %}
+		</div>
+		{% endif %}
+
 		{% for block in eventData.blocks %}
 
 		{% if block.blockType == 'deepDives' %}
