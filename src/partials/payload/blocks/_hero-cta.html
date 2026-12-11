@@ -2,7 +2,14 @@
 
 <div class="hero__cta h-cta">
 	<div class="h-cta__title">{{ heroCta.title }}</div>
-	<div class="h-cta__description">
-		{{ heroCta.description | safe }}
+	<div class="h-cta__body">
+		{% if heroCta.logo.url and heroCta.logoUrl %}
+		<a class="h-cta__logo" href="{{ heroCta.logoUrl }}" target="_blank" rel="noopener">
+			<img src="{{ heroCta.logo.url }}" alt="{{ heroCta.logo.alt or '' }}" {{ svgSize(heroCta.logo) }} />
+		</a>
+		{% endif %}
+		<div class="h-cta__description">
+			{{ heroCta.description | safe }}
+		</div>
 	</div>
 </div>

@@ -67,11 +67,11 @@
 
 		display: flex
 		flex-direction: column
-		gap: 80px 0
+		gap: 60px 0
 		@media (min-width: 1025px) and (max-height: 860px)
-			gap: 60px 0
-		+sm
 			gap: 48px 0
+		+sm
+			gap: 40px 0
 			text-align: center
 
 	&__logo
@@ -203,46 +203,13 @@
 			+sm
 				height: 40px
 
-	&__events
-		max-width: 500px
+	&__cta
+		max-width: 400px
 		color: $white
 		+sm
 			margin: 0 auto
-
-
-		&-title
-			font-weight: 700
-			font-size: 16px
-			margin-bottom: 16px
-
-		&-wrap
-			line-height: 1.4
-
-			p
-				margin: 0
-				& + p
-					margin-top: 3px
-
-			a
-				color: inherit
-				text-decoration: underline
-
-	&__timer
-		display: none
-		position: absolute
-		padding: 0 4vw
-		right: 0
-		left: 0
-		bottom: 1vw
-		font-size: 15vw
-		font-weight: 600
-		color: $themeColor
-		opacity: .2
-		line-height: 1
-		white-space: nowrap
-
-		.live
-			text-align: center
+		+xs
+			max-width: 340px
 
 	.supported
 		position: absolute
@@ -470,3 +437,38 @@
 		transform: scale(1.2)
 	100%
 		transform: scale(1)
+
+.h-cta
+	&__title
+		font-size: 16px
+		margin-bottom: 12px
+	&__body
+		display: flex
+		align-items: center
+		gap: 16px
+		+sm
+			justify-content: center
+			text-align: left
+	&__logo
+		flex-shrink: 0
+		img
+			display: block
+			max-width: 180px
+			height: auto
+			max-height: 40px
+			+xs
+				max-width: 140px
+				max-height: 32px
+	&__description
+		@extend .payload-richtext
+		line-height: 1.4
+		font-size: 14px
+		+xs
+			font-size: 12px
+		p
+			margin: 0
+		a
+			color: inherit
+			text-decoration: underline
+			&:hover
+				text-decoration: none
