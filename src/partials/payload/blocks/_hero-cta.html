@@ -8,8 +8,10 @@
 			<img src="{{ heroCta.logo.url }}" alt="{{ heroCta.logo.alt or '' }}" {{ svgSize(heroCta.logo) }} />
 		</a>
 		{% endif %}
+		{% if heroCta.description %}
 		<div class="h-cta__description">
 			{{ heroCta.description | safe }}
 		</div>
+		{% endif %}
 	</div>
 </div>

@@ -71,7 +71,7 @@
 		@media (min-width: 1025px) and (max-height: 860px)
 			gap: 48px 0
 		+sm
-			gap: 40px 0
+			gap: 32px 0
 			text-align: center
 
 	&__logo
@@ -204,12 +204,13 @@
 				height: 40px
 
 	&__cta
+		align-self: flex-start
 		max-width: 400px
 		color: $white
 		+sm
-			margin: 0 auto
+			align-self: center
 		+xs
-			max-width: 340px
+			max-width: 320px
 
 	.supported
 		position: absolute
@@ -439,16 +440,21 @@
 		transform: scale(1)
 
 .h-cta
+	display: flex
+	align-items: center
+	gap: 12px 16px
+	+sm
+		flex-direction: column
+
 	&__title
 		font-size: 16px
-		margin-bottom: 12px
+		+xs
+			font-size: 14px
 	&__body
 		display: flex
 		align-items: center
+		justify-content: center
 		gap: 16px
-		+sm
-			justify-content: center
-			text-align: left
 	&__logo
 		flex-shrink: 0
 		img
